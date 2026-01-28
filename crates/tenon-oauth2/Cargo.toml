@@ -1,0 +1,22 @@
+[package]
+name = "tenon-oauth2"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OAuth2 support for the Tenon web framework"
+
+[features]
+default = []
+
+[dependencies]
+tenon-core = { workspace = true }
+tenon-auth = { workspace = true }
+oauth2 = { version = "4.4", features = ["reqwest"] }
+reqwest = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+url = "2.5"

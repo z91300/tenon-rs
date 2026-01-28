@@ -1,0 +1,31 @@
+[package]
+name = "tenon-auth"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Authentication support for the Tenon web framework"
+
+[features]
+default = ["jwt", "password"]
+jwt = ["dep:jsonwebtoken"]
+password = ["dep:argon2"]
+session = []
+
+[dependencies]
+tenon-core = { workspace = true }
+tenon-config = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+rand = { workspace = true }
+
+# JWT
+jsonwebtoken = { workspace = true, optional = true }
+
+# Password hashing
+argon2 = { workspace = true, optional = true }

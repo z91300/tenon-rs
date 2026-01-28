@@ -1,0 +1,24 @@
+[package]
+name = "tenon-mailer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Email support for the Tenon web framework"
+
+[features]
+default = ["smtp"]
+smtp = ["dep:lettre"]
+
+[dependencies]
+tenon-core = { workspace = true }
+tenon-config = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+
+# SMTP
+lettre = { workspace = true, optional = true }

@@ -1,0 +1,23 @@
+[package]
+name = "tenon-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core abstractions for the Tenon web framework"
+
+[dependencies]
+# Core dependencies (minimal)
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+
+# Salvo for routing and HTTP types
+salvo = { workspace = true, features = ["server", "http1", "http2", "cors", "logging", "catch-panic", "compression", "concurrency-limiter", "size-limiter", "timeout"] }

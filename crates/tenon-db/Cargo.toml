@@ -1,0 +1,22 @@
+[package]
+name = "tenon-db"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Database support for the Tenon web framework"
+
+[features]
+default = []
+postgres = ["sea-orm/sqlx-postgres"]
+mysql = ["sea-orm/sqlx-mysql"]
+sqlite = ["sea-orm/sqlx-sqlite"]
+
+[dependencies]
+tenon-core = { workspace = true }
+tenon-config = { workspace = true }
+sea-orm = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }

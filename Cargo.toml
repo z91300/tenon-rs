@@ -1,0 +1,100 @@
+[workspace]
+members = [
+    "crates/tenon-core",
+    "crates/tenon-config",
+    "crates/tenon-macros",
+    "crates/tenon-db",
+    "crates/tenon-cache",
+    "crates/tenon-storage",
+    "crates/tenon-auth",
+    "crates/tenon-oauth2",
+    "crates/tenon-mailer",
+    "crates/tenon-workers",
+    "crates/tenon-scheduler",
+    "crates/tenon-testing",
+    "crates/tenon",
+    "cli",
+    "examples/minimal",
+    "examples/api-only",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Tenon Contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/tenon-rs/tenon"
+description = "A high-productivity Rust web framework based on Salvo"
+
+[workspace.dependencies]
+# Internal crates
+tenon-core = { path = "crates/tenon-core" }
+tenon-config = { path = "crates/tenon-config" }
+tenon-macros = { path = "crates/tenon-macros" }
+tenon-db = { path = "crates/tenon-db" }
+tenon-cache = { path = "crates/tenon-cache" }
+tenon-storage = { path = "crates/tenon-storage" }
+tenon-auth = { path = "crates/tenon-auth" }
+tenon-oauth2 = { path = "crates/tenon-oauth2" }
+tenon-mailer = { path = "crates/tenon-mailer" }
+tenon-workers = { path = "crates/tenon-workers" }
+tenon-scheduler = { path = "crates/tenon-scheduler" }
+tenon-testing = { path = "crates/tenon-testing" }
+
+# Core
+salvo = { version = "0.88", default-features = false }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+dotenvy = "0.15"
+
+# Database
+sea-orm = { version = "1.0", default-features = false, features = ["macros", "runtime-tokio-rustls"] }
+
+# Optional - Cache
+moka = { version = "0.12", features = ["future"] }
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
+
+# Optional - Storage
+aws-config = { version = "1.5", features = ["behavior-version-latest"] }
+aws-sdk-s3 = "1.57"
+
+# Optional - Mailer
+lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "builder", "smtp-transport", "hostname"] }
+
+# Optional - Scheduler
+cron = "0.12"
+
+# Auth
+argon2 = "0.5"
+jsonwebtoken = "9"
+rand = "0.8"
+
+# OAuth2
+oauth2 = "4.4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+handlebars = "6"
+
+# Testing
+fake = { version = "2.9", features = ["derive"] }
+
+# Proc macros
+proc-macro2 = "1.0"
+quote = "1.0"
+syn = { version = "2.0", features = ["full"] }
+
+# Utilities
+futures = "0.3"

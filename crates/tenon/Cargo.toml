@@ -1,0 +1,91 @@
+[package]
+name = "tenon"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Tenon - A high-productivity Rust web framework based on Salvo"
+
+[features]
+default = ["db-sqlite", "cache-memory", "storage-local", "auth", "mailer", "config-yaml"]
+
+# Config format
+config-yaml = ["tenon-config/yaml"]
+config-json = ["tenon-config/json"]
+
+# Database backends
+db-postgres = ["tenon-db/postgres"]
+db-mysql = ["tenon-db/mysql"]
+db-sqlite = ["tenon-db/sqlite"]
+
+# Cache backends
+cache-memory = ["tenon-cache/memory"]
+cache-redis = ["tenon-cache/redis"]
+
+# Storage backends
+storage-local = ["tenon-storage/local"]
+storage-s3 = ["tenon-storage/s3"]
+
+# Workers backends
+workers-memory = ["tenon-workers/memory"]
+
+# Authentication
+auth = ["dep:tenon-auth"]
+oauth2 = ["dep:tenon-oauth2", "auth"]
+
+# Email
+mailer = ["dep:tenon-mailer", "tenon-mailer/smtp"]
+mailer-stub = ["dep:tenon-mailer"]
+
+# Scheduler
+scheduler = ["dep:tenon-scheduler"]
+
+# OpenAPI
+oapi = ["salvo/oapi"]
+
+# Full feature set
+full = [
+    "db-postgres",
+    "cache-memory",
+    "cache-redis",
+    "storage-local",
+    "storage-s3",
+    "workers-memory",
+    "auth",
+    "oauth2",
+    "mailer",
+    "scheduler",
+    "oapi",
+]
+
+[dependencies]
+# Core crates (always included)
+tenon-core = { workspace = true }
+tenon-config = { workspace = true }
+tenon-db = { workspace = true }
+tenon-cache = { workspace = true }
+tenon-storage = { workspace = true }
+tenon-workers = { workspace = true }
+tenon-testing = { workspace = true }
+
+# Optional crates
+tenon-auth = { workspace = true, optional = true }
+tenon-oauth2 = { workspace = true, optional = true }
+tenon-mailer = { workspace = true, optional = true }
+tenon-scheduler = { workspace = true, optional = true }
+
+# Core dependencies
+salvo = { workspace = true, features = ["server", "http1", "http2", "serve-static", "cors", "logging", "jwt-auth", "test", "catch-panic", "compression", "concurrency-limiter", "size-limiter", "timeout"] }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+async-trait = { workspace = true }
+
+# Utilities
+dotenvy = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

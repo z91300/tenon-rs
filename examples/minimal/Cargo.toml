@@ -1,0 +1,10 @@
+[package]
+name = "tenon-example-minimal"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tenon = { path = "../../crates/tenon", default-features = false, features = ["db-sqlite"] }
+salvo = { version = "0.88" }
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"

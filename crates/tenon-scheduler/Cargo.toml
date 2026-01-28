@@ -1,0 +1,16 @@
+[package]
+name = "tenon-scheduler"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Cron scheduling for the Tenon web framework"
+
+[dependencies]
+tenon-core = { workspace = true }
+async-trait = { workspace = true }
+cron = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }

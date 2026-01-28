@@ -1,0 +1,25 @@
+[package]
+name = "tenon-storage"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "File storage support for the Tenon web framework"
+
+[features]
+default = ["local"]
+local = []
+s3 = ["dep:aws-config", "dep:aws-sdk-s3"]
+
+[dependencies]
+tenon-core = { workspace = true }
+tenon-config = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true, features = ["fs"] }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+# Optional - S3
+aws-config = { workspace = true, optional = true }
+aws-sdk-s3 = { workspace = true, optional = true }

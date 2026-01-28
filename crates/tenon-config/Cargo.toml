@@ -1,0 +1,22 @@
+[package]
+name = "tenon-config"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Configuration management for the Tenon web framework"
+
+[features]
+default = ["yaml"]
+yaml = ["dep:serde_yaml"]
+json = []  # JSON support uses serde_json which is always included
+
+[dependencies]
+tenon-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true, optional = true }
+dotenvy = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
